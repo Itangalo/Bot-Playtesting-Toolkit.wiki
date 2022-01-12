@@ -23,13 +23,13 @@ Agents can also be created explicitly on the form `let agent = new Agent(agentDa
 
 Agents must have the property `id` set.
 
-If agents have a property name postfixed by 'Max' or 'Min' (i.e. agent.myPropertyMax = 22), the value will be used to set upper or lower limit to the property value. Note that this is only enforced when using the `trackChange` method, not when directly accessing the properties.
+If agents have a property name postfixed by 'Max' or 'Min' (i.e. `agent.myPropertyMax = 22`), the value will be used to set upper or lower limit to the property value. Note that this is only enforced when using the `trackChange` method, not when directly accessing the properties.
 
 If an agent should be able to use strategies, it must have the `strategy` property set. The value must correspond to one of the available strategies in the module. (See also below.)
 
 ## Accessing agents
 
-Agents are automatically added to `gameState.agents`. This is an _array_, to easier allow shifting the order of the agents (for example to change turn order). Agents can be accessed through `gameState.agents` and there is also a `getAgentById(myId)` method used for fetching a particular agent.
+Agents are automatically added to `gameState.agents`. This is an _array_, not a general object as is the case with some other classes. Keeping the agents in an array allows shifting the order of the agents (for example to change turn order). Agents can be accessed through `gameState.agents` and there is also a `getAgentById(myId)` method used for fetching a particular agent.
 
 ## Using strategies
 
