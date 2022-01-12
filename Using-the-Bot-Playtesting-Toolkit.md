@@ -31,3 +31,7 @@ The module needs the following.
 * An entry in the actual module for each of the functions mentioned above, such as `modules.example1.buildInitialData = function() {...}`.
 
 BPT comes with (currently) two example modules, which help show how modules can be built and stored in a number of files to help navigating the code even when it grows. You could copy the files from one of these examples as a starting point.
+
+## Why Google spreadsheet?
+
+Building BPT on Google spreadsheet brings some limitations, not least a maximum 30 seconds execution time. But it lowers the threshold for getting started. There might be a future version of BPT written in Python (or something else) and is run locally on your computer, allowing long execution times and both reading and saving data to files.
