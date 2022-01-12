@@ -37,8 +37,8 @@ The main purpose of strategies is to isolate game decisions in separate function
 
 Here is one example from the No Thanks simulation.
 
-`// Add an entry for agentStrategies to the module.`
-`modules.noThanks.agentStrategies = {};`
+    // Add an entry for agentStrategies to the module.
+    modules.noThanks.agentStrategies = {};
 
 `// Add base entries for the strategies.`
 `modules.noThanks.agentStrategies.random = {};`
