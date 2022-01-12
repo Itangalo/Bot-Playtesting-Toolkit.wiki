@@ -2,12 +2,13 @@ Welcome to the Bot Playtesting Toolkit wiki!
 
 This wiki documents how to use the toolkit. The documentation is under construction.
 
-* Introduction to the Bot Playtesting Toolkit
+* [Introduction to the Bot Playtesting Toolkit](Introduction-to-the-Bot-Playtesting-Toolkit)
+* Using the toolkit
   * How to get started
-* Using the overall framework
   * Reading data from spreadsheets
   * Creating a module
   * Some functions your module should include
+  * Utility functions provided by the toolkit
 * [Using the Agent class](Using-the-Agent-class)
 * Using the Deck and Card classes
 * Using the Track and Space classes
