@@ -1,5 +1,11 @@
 Players, or other actors within the game, are called _agents_ in the Bot Playtesting Toolkit.
 
+The most important feature of agents is that they may have _strategies_. By calling `agent.consultStrategy('myMethod', ...arguments)`, the named method _within the agent's strategy_ is called. The point of this is to allow writing different strategies, to test various game flows and also how strategies may compare against each other.
+
+Another feature of agents is that there's a method for automatically tracking any changes to properties on the agent. Instead of running `agent.myProperty++`, you can call `agent.trackChange('myProperty', 1)`. This will track the changes in `agent.tracking.myProperty`, where you can read how many times the property has increased or decreased, and the total changes.
+
+If any deck, track or market objects have an ID matching an agent ID, the deck/track/market is assumed to belong to that agent and will automatically be added to `agent.deck` (or .track/market) for the agent (as well as be accessible as a regular deck/track/market).
+
 ## Creating agents
 
 Agents are normally created in the `buildInitialData` function by populating the `gameStateSeed.agents` array. An example from the simulation of No Thanks:
@@ -13,6 +19,51 @@ Data put in `gameStateSeed.agents` will automatically be used to create agent ob
 
 Agents can also be created explicitly on the form `let agent = new Agent(agentData);`.
 
+### Special properties
+
+Agents must have the property `id` set.
+
+If agents have a property name postfixed by 'Max' or 'Min' (i.e. agent.myPropertyMax = 22), the value will be used to set upper or lower limit to the property value. Note that this is only enforced when using the `trackChange` method, not when directly accessing the properties.
+
+If an agent should be able to use strategies, it must have the `strategy` property set. The value must correspond to one of the available strategies in the module. (See also below.)
+
 ## Accessing agents
 
-Agents are automatically added to gameState.agents. This is an _array_, to easier allow shifting the order of the agents (for example to change turn order).
+Agents are automatically added to `gameState.agents`. This is an _array_, to easier allow shifting the order of the agents (for example to change turn order). Agents can be accessed through `gameState.agents` and there is also a `getAgentById(myId)` method used for fetching a particular agent.
+
+## Using strategies
+
+The main purpose of strategies is to isolate game decisions in separate functions, to make the code more readable and make it easier to swap one strategy for another.
+
+Here is one example from the No Thanks simulation.
+
+`// Add an entry for agentStrategies to the module.`
+`modules.noThanks.agentStrategies = {};`
+
+`// Add base entries for the strategies.`
+`modules.noThanks.agentStrategies.random = {};`
+`modules.noThanks.agentStrategies.default = {};`
+
+`/**`
+ `* Add strategy callbacks.`
+ `*/`
+`// This is a dummy strategy. It uses a 1/n chance of picking up the card, where`
+`// n is the number of markers the agent has.`
+`modules.noThanks.agentStrategies.random.pickOrPay = function(agent) {`
+  `if (Math.random() < (1 / agent.markers))`
+    `pick(agent);`
+  `else`
+    `pay(agent);`
+`};`
+
+`// Picks up the card if the number of markers is at least 1/3 of the card value,`
+`// or if the card fits a straight held by the agent.`
+`modules.noThanks.agentStrategies.default.pickOrPay = function(agent) {`
+  `if (agent.markers == 0)`
+    `return pick(agent);`
+  `if (gameState.markers *3 >= gameState.decks.deck.display[0].value)`
+    `return pick(agent);`
+  `if (distanceFromStraight(agent) < 1)`
+    `return pick(agent);`
+  `return pay(agent);`
+`};`
