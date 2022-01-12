@@ -67,3 +67,7 @@ Here is one example from the No Thanks simulation.
         return pick(agent);
       return pay(agent);
     };
+
+When the game simulation is run, the statement `agent.consultStrategy('pickOrPay')` will call the method corresponding to the strategy set by `agent.strategy` (in this case either `random` or `default`). Whenever a strategy method is called, the acting agent will be sent along as the first argument. Any extra arguments will be passed after this, so `agent.consultStrategy('myMethod', foo, bar)` will fit the receiving function `myMethod(agent, foo, bar)`.
+
+New strategies may be added freely. Each strategy must have an entry in `modules.myModule.agentStrategies`.
