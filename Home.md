@@ -8,7 +8,7 @@ This wiki documents how to use the toolkit. The documentation is under construct
   * Reading data from spreadsheets
   * Creating a module
   * Some functions your module should include
-* Using the Agent class
+* [Using the Agent class](Using-the-Agent-class)
 * Using the Deck and Card classes
 * Using the Track and Space classes
 * Using the Market and Goods classes
