@@ -2,7 +2,7 @@ Players, or other actors within the game, are called _agents_ in the Bot Playtes
 
 The most important feature of agents is that they may have _strategies_. By calling `agent.consultStrategy('myMethod', ...arguments)`, the named method _within the agent's strategy_ is called. The point of this is to allow writing different strategies, to test various game flows and also how strategies may compare against each other.
 
-Another feature of agents is that there's a method for automatically tracking any changes to properties on the agent. Instead of running `agent.myProperty++`, you can call `agent.trackChange('myProperty', 1)`. This will track the changes in `agent.tracking.myProperty`, where you can read how many times the property has increased or decreased, and the total changes.
+Another feature of agents is that there's a method for automatically tracking any changes to properties on the agent. Instead of running `agent.myProperty++`, you can call `agent.trackChange('myProperty', 1)`. This will not only change the value of myProperty, but also keep track of the changes. Records are stored at `agent.tracking.myProperty`, where you can read how many times the property has increased or decreased, and the total changes.
 
 If any deck, track or market objects have an ID matching an agent ID, the deck/track/market is assumed to belong to that agent and will automatically be added to `agent.deck` (or .track/market) for the agent (as well as be accessible as a regular deck/track/market).
 
