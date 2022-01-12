@@ -30,4 +30,4 @@ The module needs the following.
 * An entry in the module object, for example `modules.example1 = {}`.
 * An entry in the actual module for each of the functions mentioned above, such as `modules.example1.buildInitialData = function() {...}`.
 
-BPT comes with (currently) two example modules, which help show how modules can be built and stored in a number of files to help navigating the code even when it grows.
+BPT comes with (currently) two example modules, which help show how modules can be built and stored in a number of files to help navigating the code even when it grows. You could copy the files from one of these examples as a starting point.
