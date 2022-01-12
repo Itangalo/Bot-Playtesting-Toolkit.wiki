@@ -8,7 +8,7 @@ If any deck, track or market objects have an ID matching an agent ID, the deck/t
 
 ## Creating agents
 
-Agents are normally created in the `buildInitialData` function by populating the `gameStateSeed.agents` array. An example from the simulation of No Thanks:
+Agents are normally created in the module's `buildInitialData` function by populating the `gameStateSeed.agents` array. An example from the simulation of No Thanks:
 
 `gameStateSeed.agents = buildObjectArrayFromRows('noThanks', 'A2:C6');`
 
