@@ -17,5 +17,8 @@ This wiki documents how to use the toolkit. The documentation is under construct
 * Using the Track and Space classes
 * Using the Market and Goods classes
 * Using the DiceRoll class
+* Running and writing tests
+
+**Join the project!**
 
 The Bot Playtesting Toolkit is an open source project. This means that the code is free to use, study, share and improve (and that the code must be passed on under the same conditions). It also means that you are very welcome to join in developing the toolkit. There is an [issue queue](https://github.com/Itangalo/Bot-Playtesting-Toolkit/issues) for the Bot Playtesting Toolkit. You can contribute to the project by posting ideas and suggestions there, or discuss ideas that have already been posted. The issue queue is also used for reporting and tracking bugs – feel free to suggest code improvements too.
