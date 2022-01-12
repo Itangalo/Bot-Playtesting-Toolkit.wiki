@@ -13,5 +13,21 @@ If you like the Bot Playtesting Toolkit, and are used to working with version co
 
 ## Modules and the big picture
 
-The Bot Playtesting Toolkit follows the overall flow described below when simulating games. The list also shows where and how some special functions are called in the _module_ where your code is stored.
+The Bot Playtesting Toolkit follows the overall flow described below when simulating games. At each step it calls some particular functions that hold the code that is specific for your game.
 
+1. Some global variables are set up, mostly being empty. Which module (game) to use is determined, as well as how many iterations to run.
+2. A 'seed' for the initial game state is stored. The seed is built by the function `buildInitialData()`, to a large degree by reading information from the spreadsheet. The function can also store any information that does not change within or between games in the global variables.
+3. A first game session is prepared. Some parts of the initial game state seed are processed automatically, and any extra preparations are done by the function `preIteration()`. After this, the global variable `gameState` holds all the information of the game.
+4. The function `gameOver()` is called. If it returns false, the toolkit notes that a new round starts and calls `playRound()`. Then it runs step 4 in this list again, until the game is over.
+5. When the game is finished, `buildStatistics()` is called. This returns any data from `gameState` that should be used for statistics over all the games.
+6. If the required number of game iterations has not yet been reached, the toolkit goes back to step 3 in this list.
+7. When all game iterations are done, the stored data is processed and displayed.
+
+The code you write to run your game is stored in a _module_. This has two points. One is that the toolkit itself can be updated and changed without you having to rewrite your code, and the other is that it makes it possible to quickly switch between two versions of your game if you want to compare them.
+
+The module needs the following.
+
+* An entry in the module object, for example `modules.example1 = {}`.
+* An entry in the actual module for each of the functions mentioned above, such as `modules.example1.buildInitialData = function() {...}`.
+
+BPT comes with (currently) two example modules, which help show how modules can be built and stored in a number of files to help navigating the code even when it grows.
