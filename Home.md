@@ -3,7 +3,7 @@ Welcome to the Bot Playtesting Toolkit wiki!
 This wiki documents how to use the toolkit. The documentation is under construction.
 
 * [Introduction to the Bot Playtesting Toolkit](Introduction-to-the-Bot-Playtesting-Toolkit)
-* [Using the toolkit](Using-BPT)
+* [Using the toolkit](Using-the-Bot-Playtesting-Toolkit)
   * How to get started
   * Reading data from spreadsheets
   * Creating a module
