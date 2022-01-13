@@ -1,5 +1,3 @@
-**[Home](https://github.com/Itangalo/Bot-Playtesting-Toolkit/wiki)**
-
 **Introduction**
 
 * [Introduction to the Bot Playtesting Toolkit](Introduction-to-the-Bot-Playtesting-Toolkit)
