@@ -13,11 +13,11 @@ This wiki documents how to use the toolkit. The documentation is under construct
 * Functions for reading data from spreadsheets
 * Other utility functions provided by the toolkit
 * [Using the Agent class](Using-the-Agent-class)
-* Using the Deck and Card classes
-* Using the Track and Space classes
-* Using the Market and Goods classes
-* Using the DiceRoll class
-* Running and writing tests
+* [Using the Deck and Card classes](Using-the-Deck-and-Card-classes)
+* [Using the Track and Space classes](Using-the-Market-and-Goods-classes)
+* [Using the Market and Goods classes](Using-the-Track-and-Space-classes)
+* [Using the DiceRoll class](Using-the-DiceRoll-class)
+* [Running and writing tests](Using-tests)
 
 **Join the project!**
 
