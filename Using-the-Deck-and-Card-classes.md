@@ -145,6 +145,6 @@ Adds the card to the bottom of the card's deck.
 
 ### myCard.resolve()
 
-`myCard.resolve(...argument)`
+`myCard.resolve(...arguments)`
 
 Calls any resolver set for the card and returns the result. Any arguments provided will be passed on to the resolver. The card needs to have a the property 'resolver' set and a corresponding method must be placed in modules[module].resolvers.cards. If no resolver is set, `false` is returned.
