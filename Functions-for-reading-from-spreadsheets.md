@@ -4,7 +4,16 @@ The Bot Playtesting Toolkit contains some functions that helps reading data from
 
 Example use: `buildObjectArrayFromRows('mySheet', 'A1:D29')`
 
-This function turns a selected range in a spreadsheet into an array of objects, one object per line in the range. By default the first row is used as a header, becoming property names in the objects. If the first column is _not_ headers, or if only some columns should be used as properties in the objects, `columnMapping` can be used. It should be an object containing property names and column numbers on the form `{propOne: 6, propTwo: 1, ...}`. Note that the column mapping is _one-indexed_, so the first column has number 1 (not 0).
+This function turns a selected range in a spreadsheet into an array of objects, one object per line in the range. By default the first row is used as a header, becoming property names in the objects.
+
+Values in the spreadsheet cells will be processed as follows:
+
+* Any starting or trailing spaces will be trimmed.
+* Any value that looks like a number (according to JavaScript) will be converted to a number.
+* Any strings 'true' or 'false' will be converted to boolean values.
+* Any values within [brackets] will be converted to arrays, with each value in the array further processed. There may be arrays within arrays.
+
+An alternative to using the first row as headers and property names is to pass the `columnMapping` argument. It should be an object containing property names and corresponding column numbers on the form `{propOne: 6, propTwo: 1, ...}`. Note that the column mapping is _one-indexed_, so the first column has number 1 (not 0).
 
 ## buildObjectArrayFromColumns(sheetName, range, rowMapping = false)
 
