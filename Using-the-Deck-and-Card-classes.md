@@ -57,6 +57,8 @@ The property `autoFillDisplay` can be set to `true` to have BPT automatically fi
 
 The property `resolver` can be set to any name of a function stored at `modules[module].resolvers.cards`. Calling card.resolve(...arguments) will send off the request to the resolver function of the card and return the result. If the card has no resolver, `false` is returned.
 
+`myCard.deck` points to the deck from which the card was created.
+
 Id is not required on cards.
 
 ## Functions available for decks and cards
@@ -111,3 +113,38 @@ Picks the first card found in the deck matching `property:value`, or `false` if 
 
 Picks all cards matching `property:value` from the deck, returned in an array (which can be empty). _Removes_ the cards from the deck.
 
+### myDeck.countOccurances()
+
+`myDeck.countOccurances(property, value)`
+
+Counts how many cards matching `property:value` are in the deck and returns that number.
+
+### myDeck.getAllOccurances()
+
+`myDeck.getAllOccurances(property)`
+
+Lists how many cards there are with each value of the given property. Returns an array with entries {value:X, occurances:NN}, sorted with most common values first.
+
+### myDeck.fillDisplay()
+
+Fills the display with cards drawn from the deck. The display size is determined by `myDeck.displaySize`.
+
+### myDeck.pickFromDisplay()
+
+`myDeck.pickFromDisplay(property, value)`
+
+Returns the first card found matching `property:value` from the display, or `false` if none is found. If no property or value is provided, the first card in the display will be returned. The card will be removed from the display. If `myDeck.autoFillDisplay` is `true` the display will automatically be refilled.
+
+### myCard.discard()
+
+Adds the card to the top of the discard pile for the card's deck.
+
+### myCard.returnToDeck()
+
+Adds the card to the bottom of the card's deck.
+
+### myCard.resolve()
+
+`myCard.resolve(...argument)`
+
+Calls any resolver set for the card and returns the result. Any arguments provided will be passed on to the resolver. The card needs to have a the property 'resolver' set and a corresponding method must be placed in modules[module].resolvers.cards. If no resolver is set, `false` is returned.
