@@ -8,7 +8,7 @@ This function is responsible for two things.
 
 **The first is populating the `global` object with appropriate data.** This is a good place to put values that are used in different parts of the code, such as the number of victory points that ends the game, default values for various things, or other data you might want to store in globally accessible variables. Note that all the data stored here should be non-changing, and _not_ change between games or within games.
 
-The `global` object contains some settings that read by the BPT framework:
+The `global` object contains some settings that are used by the BPT framework itself:
 
 * `global.defaults.iterations` tells how many iterations of to run of a game if no specific number is set. An example value is `100`.
 * `global.logging` contains a list of which categories of log messages to display, and also a setting for turning on/off the display of timestamps in the log messages. See documentation for the `log` function for more information.
