@@ -52,7 +52,7 @@ Returns how many times 'value' occurs in 'array'. The array should be an array o
 
 Returns an object with the frequencies of values in an array. `getFrequencies([4, 5, 4, 'banana'])` returns `{4: 2, 5: 1, banana: 1}`.
 
-### buildArrayWithProperty
+### buildArrayWithProperty()
 
 `buildArrayWithProperty(objectArray, property)`
 
