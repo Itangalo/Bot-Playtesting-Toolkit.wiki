@@ -1,0 +1,30 @@
+Modules, containing any specific code to run for a game, are added to the object `modules`, for example `modules.myModule = {}`.
+
+The Bot Playtesting Toolkit expects some functions in a module. These functions should be added to the individual module objects, for example `modules.myModule.buildInitialData = function() {...}`.
+
+## buildInitialData()
+
+This function is responsible for two things.
+
+**The first is populating the `global` object with appropriate data.** This is a good place to put values that are used in different parts of the code, such as the number of victory points that ends the game, default values for various things, or other data you might want to store in globally accessible variables. Note that all the data stored here should be non-changing, and _not_ change between games or within games.
+
+The `global` object contains some settings that read by the BPT framework:
+
+* `global.defaults.iterations` tells how many iterations of to run of a game if no specific number is set. An example value is `100`.
+* `global.logging` contains a list of which categories of log messages to display, and also a setting for turning on/off the display of timestamps in the log messages. See documentation for the `log` function for more information.
+* `global.percentilesForStatistics` contains an array of the percentile limits to include in the statistics for the game. An example value is `[0, .05, .15, .50, .85, .95, 1]`.
+
+**The second thing the function should do is to return a seed for the initial game state.** The actual game state is built before each iteration of a game, based on a copy of the seed. The game state seed should contain any information that is necessary to know the game state, and could in principle be structured in any way you see fit. If data is entered in some special ways, though, BPT will automatically process the data before each iteration and build objects that could save a lot of work.
+
+* An array of objects in `gameStateSeed.agents` will be processed and turned into [Agent objects](Using-the-Agent-class). Agents are the players in the game.
+* An array of object pairs in `gameStateSeed.decks` will be processed and turned into [Deck objects containing Card objects](Using-the-Deck-and-Card-classes). The objects in the array should be on the form `{deck: deckData, cards: cardData}`.
+* An array of object pairs in `gameStateSeed.tracks` will be processed and turned into [Track objects containing Space objects](Using-the-Track-and-Space-classes). The objects in the array should be on the form `{track: trackData, spaces: spacesData}`. Tracks can be used for simple linear tracks, but also for movement in complex grids and networks.
+* An array of object pairs in `gameStateSeed.markets` will be processed and turned into [Market objects containing Goods objects](Using-the-Market-and-Goods-classes). The objects in the array should be on the form `{market: marketData, goods: goodsData}`.
+
+Building the data for these types of objects is usually done by reading data from the spreadsheet. There are functions available making this easy.
+
+Note that `buildInitialData()` must return the game state seed, and should thus end with `return gameStateSeed`.
+
+## preIteration()
+
+...
