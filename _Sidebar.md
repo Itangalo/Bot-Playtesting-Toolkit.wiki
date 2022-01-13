@@ -5,12 +5,12 @@
 
 **Documenation for coders**
 
-* [Description of the functions a module should include](Functions-a-module-should-include)
-* [Functions for reading data from spreadsheets](Functions-for-reading-from-spreadsheets)
-* [Other utility functions provided by the toolkit](Common-utility-functions)
-* [Using the Agent class](Using-the-Agent-class)
-* [Using the Deck and Card classes](Using-the-Deck-and-Card-classes)
-* [Using the Track and Space classes](Using-the-Market-and-Goods-classes)
-* [Using the Market and Goods classes](Using-the-Track-and-Space-classes)
-* [Using the DiceRoll class](Using-the-DiceRoll-class)
+* [Functions required in a module](Functions-a-module-should-include)
+* [Reading data from spreadsheets](Functions-for-reading-from-spreadsheets)
+* [Common utility functions](Common-utility-functions)
+* [The Agent class](Using-the-Agent-class)
+* [The Deck and Card classes](Using-the-Deck-and-Card-classes)
+* [The Track and Space classes](Using-the-Market-and-Goods-classes)
+* [The Market and Goods classes](Using-the-Track-and-Space-classes)
+* [The DiceRoll class](Using-the-DiceRoll-class)
 * [Running and writing tests](Using-tests)
