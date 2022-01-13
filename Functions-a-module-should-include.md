@@ -41,4 +41,15 @@ This function may use or manipulate `gameState` in any way necessary. It does no
 
 ## gameOver()
 
-...
+This function is called before each round. It reads the `gameState` and returns either `true` or `false`. If it returns `true`, the current game iteration ends.
+
+## buildStatistics()
+
+This function is called after the end of each game iteration. It should collect or build any data from the `gameState` that should be included in the statistics for all the played games. The data should be returned in an object, with column header as property name.
+
+Some things to note:
+
+* Only numeric values are currently accepted by BPT. Entries cannot be {winner: 'PlayerA'}, but should rather be `{playerAWins: 1, playerBWins: 0, ...}`.
+* Each game iteration should return the same properties for statistics. If one iteration returns {playerAWins: 1}, there must also be an entry for 'playerAWins' in all other iterations.
+
+(example...)
