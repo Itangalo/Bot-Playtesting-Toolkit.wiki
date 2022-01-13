@@ -1,4 +1,4 @@
-* [Home](/)
+* [Home](https://github.com/Itangalo/Bot-Playtesting-Toolkit/wiki)
 
 **Introduction**
 
