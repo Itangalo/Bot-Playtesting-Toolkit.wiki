@@ -32,6 +32,8 @@ The module needs the following.
 
 BPT comes with (currently) two example modules, which help show how modules can be built and stored in a number of files to help navigating the code even when it grows. You could copy the files from one of these examples as a starting point.
 
+Which module to use is set when calling the `simulate` function. Calling `simulate('myModule', 1000)`, for example, will run 1000 simulations of the game in `myModule`. If the simulate function is called from the spreadsheet, the result is output in the spreadsheet. If it is called from the coding environment, the result and log messages are displayed in the log window.
+
 ## Why Google spreadsheet?
 
 Building BPT on Google spreadsheet brings some limitations, not least a maximum 30 seconds execution time. But it lowers the threshold for getting started. There might be a future version of BPT written in Python (or something else) and is run locally on your computer, allowing long execution times and both reading and saving data to files.
