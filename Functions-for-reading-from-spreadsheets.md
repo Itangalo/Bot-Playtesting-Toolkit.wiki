@@ -21,7 +21,9 @@ The data above parsed through `buildObjectArrayFromColumns('mySheet', 'E2:G7')` 
       strategy: 'defensive',
     };
 
-## buildObjectArrayFromRows(sheetName, range, columnMapping = false)
+## buildObjectArrayFromRows()
+
+`buildObjectArrayFromRows(sheetName, range, columnMapping = false)`
 
 Example use: `buildObjectArrayFromRows('mySheet', 'A1:D29')`
 
@@ -36,11 +38,15 @@ Values in the spreadsheet cells will be processed as follows:
 
 An alternative to using the first row as headers and property names is to pass the `columnMapping` argument. It should be an object containing property names and corresponding column numbers on the form `{propOne: 6, propTwo: 1, ...}`. Note that the column mapping is _one-indexed_, so the first column has number 1 (not 0).
 
-## buildObjectArrayFromColumns(sheetName, range, rowMapping = false)
+## buildObjectArrayFromColumns
+
+`buildObjectArrayFromColumns(sheetName, range, rowMapping = false)`
 
 This function works just like `buildObjectArrayFromRows()`, but creates one object per column instead of per row.
 
-## buildObjectFromLine(sheetName, range, propertySeparator = ':')
+## buildObjectFromLine
+
+`buildObjectFromLine(sheetName, range, propertySeparator = ':')`
 
 This function works in the same way as `buildObjectArrayFromRows()` and `buildObjectArrayFromColumns()`, but reads data from a single line instead of a number of rows or columns. The line can either be a single row or column. This function can be a handy alternative when reading a single object, not a series of objects.
 
