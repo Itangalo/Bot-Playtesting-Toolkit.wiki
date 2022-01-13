@@ -1,1 +1,1 @@
-(stub)
+The `Track` class in the Bot Playtesting Toolkit is used for moving pawns on simple tracks or complex networks of nodes – both called tracks in the toolkit. The track is built of spaces, which may have properties of their own.
