@@ -38,13 +38,13 @@ Values in the spreadsheet cells will be processed as follows:
 
 An alternative to using the first row as headers and property names is to pass the `columnMapping` argument. It should be an object containing property names and corresponding column numbers on the form `{propOne: 6, propTwo: 1, ...}`. Note that the column mapping is _one-indexed_, so the first column has number 1 (not 0).
 
-## buildObjectArrayFromColumns
+## buildObjectArrayFromColumns()
 
 `buildObjectArrayFromColumns(sheetName, range, rowMapping = false)`
 
 This function works just like `buildObjectArrayFromRows()`, but creates one object per column instead of per row.
 
-## buildObjectFromLine
+## buildObjectFromLine()
 
 `buildObjectFromLine(sheetName, range, propertySeparator = ':')`
 
