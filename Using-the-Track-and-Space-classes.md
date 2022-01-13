@@ -56,7 +56,7 @@ If the property `symmetricConnections` is set to `true`, any connections between
 
 `myTrack.pawnIndices` contains information about which space each pawn is placed on. The data is on the form `{pawnId: spaceIndex, ...}`.
 
-`myTrack.pawnPaths` contains information about the which path each pawn is moving according to. The data is on the form ``{pawnId: [spaceObject1, spaceObject2, ...], ...}`. The included spaces represent the planned future steps for the pawn – neither the current space nor already passed spaces are included. The property is only present on tracks using grid movement.
+`myTrack.pawnPaths` contains information about the which path each pawn is moving according to. The data is on the form `{pawnId: [spaceObject1, spaceObject2, ...], ...}`. The included spaces represent the planned future steps for the pawn – neither the current space nor already passed spaces are included. The property is only present on tracks using grid movement.
 
 `myTrack.grid` and `myTrack.heuristic` contains computed information about connections between spaces. Unless you know what you're doing you want to leave these untouched. They is only present on tracks using grid movement.
 
