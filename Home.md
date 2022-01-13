@@ -14,8 +14,8 @@ This wiki documents how to use the toolkit. The documentation is under construct
 * [Other utility functions provided by the toolkit](Common-utility-functions)
 * [Using the Agent class](Using-the-Agent-class)
 * [Using the Deck and Card classes](Using-the-Deck-and-Card-classes)
-* [Using the Track and Space classes](Using-the-Market-and-Goods-classes)
-* [Using the Market and Goods classes](Using-the-Track-and-Space-classes)
+* [Using the Track and Space classes](Using-the-Track-and-Space-classes)
+* [Using the Market and Goods classes](Using-the-Market-and-Goods-classes)
 * [Using the DiceRoll class](Using-the-DiceRoll-class)
 * [Running and writing tests](Using-tests)
 
