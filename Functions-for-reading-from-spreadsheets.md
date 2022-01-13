@@ -1,5 +1,11 @@
 The Bot Playtesting Toolkit contains some functions that helps reading data from spreadsheets. They are primarily used when building the game state seed in `buildInitialData()`, but could be used elsewhere too. Reading data from the spreadsheet is a pretty slow process, though, so doing it inside game iterations could slow the simulations considerably.
 
+![Example of spreadsheet data turned into an array of objects.](https://user-images.githubusercontent.com/262940/149318379-8ee4ae08-f0a8-4816-9cf0-fca71a8bdc5a.png)
+
+The data above parsed through buildObjectArrayFromColumns('mySheet', 'E2:G7') gives the following array of objects.
+
+(...)
+
 ## buildObjectArrayFromRows(sheetName, range, columnMapping = false)
 
 Example use: `buildObjectArrayFromRows('mySheet', 'A1:D29')`
