@@ -2,7 +2,7 @@ The Bot Playtesting Toolkit contains some functions that helps reading data from
 
 ![Example of spreadsheet data turned into an array of objects.](https://user-images.githubusercontent.com/262940/149318379-8ee4ae08-f0a8-4816-9cf0-fca71a8bdc5a.png)
 
-The data above parsed through buildObjectArrayFromColumns('mySheet', 'E2:G7') gives the following objects in an array:
+The data above parsed through `buildObjectArrayFromColumns('mySheet', 'E2:G7')` gives the following objects in an array:
 
     data[0] = {
       id: 'red',
