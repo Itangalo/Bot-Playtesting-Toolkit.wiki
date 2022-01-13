@@ -1,4 +1,4 @@
-* [Home](https://github.com/Itangalo/Bot-Playtesting-Toolkit/wiki)
+**[Home](https://github.com/Itangalo/Bot-Playtesting-Toolkit/wiki)**
 
 **Introduction**
 
