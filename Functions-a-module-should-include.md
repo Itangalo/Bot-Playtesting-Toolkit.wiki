@@ -21,7 +21,7 @@ The `global` object contains some settings that are used by the BPT framework it
 * An array of object pairs in `gameStateSeed.tracks` will be processed and turned into [Track objects containing Space objects](Using-the-Track-and-Space-classes). The objects in the array should be on the form `{track: trackData, spaces: spacesData}`. Tracks can be used for simple linear tracks, but also for movement in complex grids and networks.
 * An array of object pairs in `gameStateSeed.markets` will be processed and turned into [Market objects containing Goods objects](Using-the-Market-and-Goods-classes). The objects in the array should be on the form `{market: marketData, goods: goodsData}`.
 
-Building the data for these types of objects is usually done by reading data from the spreadsheet. There are functions available making this easy.
+Building the data for these types of objects is usually done by reading data from the spreadsheet. There are functions available making this easy, described elsewhere.
 
 Note that `buildInitialData()` must return the game state seed, and should thus end with `return gameStateSeed`.
 
@@ -52,4 +52,20 @@ Some things to note:
 * Only numeric values are currently accepted by BPT. Entries cannot be {winner: 'PlayerA'}, but should rather be `{playerAWins: 1, playerBWins: 0, ...}`.
 * Each game iteration should return the same properties for statistics. If one iteration returns {playerAWins: 1}, there must also be an entry for 'playerAWins' in all other iterations.
 
-(example...)
+An example of how data can be processed and stored:
+
+    let stats = {};
+
+    stats.gameLength = gameState.round;
+    stats.redWins = 0;
+    stats.blueWins = 0;
+    if (getAgentById('red').hitPoints > 0)
+      stats.redWins = 1;
+    else
+      stats.blueWins = 1;
+
+    stats.winnerHitPoints = getMax(gameState.agents, 'hitPoints');
+
+    return stats;
+
+Note in particular that the `stats` must be returned. Helper functions, such as `getMax()` used above, are described elsewhere.
