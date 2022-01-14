@@ -8,7 +8,7 @@ Decks and cards are normally created in the module's `buildInitialData` function
 
     {
       deck: deckData,
-      cards: cardData,
+      cards: cardDataArray,
     }
 
 The card data is usually built from data in a spreadsheet. The deck data could also be fetched from a spreadsheet, but is often times so small that it also can be written directly in code. In the example below, card data is fetched from a spreadsheet and deck data is written by hand.
