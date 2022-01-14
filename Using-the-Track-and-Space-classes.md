@@ -42,13 +42,13 @@ As with other objects, properties can be added as needed. Some properties have s
 
 Tracks must have the property `id` set. If the id matches the id of an agent, the track is assumed to belong to that agent is added to agent.track. (It is also available at gameState.tracks[trackId].)
 
-If the property `assumePresent` is set to `true`, pawns will be assumed to start on the first space (with index 0). If not, pawns will have to be added using one of the functions for placing pawns on spaces.
+If the property `assumePresent` is set to `true`, pawns will be assumed to start on the first space (with index 0). If not, pawns will have to be added using one of the functions for placing pawns on spaces. Defaults to `true`.
 
-If the property `loop` is set to `true`, pawns will loop from the last space to the first (and vice versa) when moving past the track edges. (If not, the pawn will stop at the last/first space.) This is only relevant for movement on tracks without grid movement.
+If the property `loop` is set to `true`, pawns will loop from the last space to the first (and vice versa) when moving past the track edges. (If not, the pawn will stop at the last/first space.) This is only relevant for movement on tracks without grid movement. Defaults to `false`.
 
-If the property `gridMovement` is set to `true`, the track will not be treated as a one-dimensional track. Instead information on the spaces will be used to determine how pawns may move between spaces.
+If the property `gridMovement` is set to `true`, the track will not be treated as a one-dimensional track. Instead information on the spaces will be used to determine how pawns may move between spaces. Defaults to `false`.
 
-If the property `symmetricConnections` is set to `true`, any connections between spaces are assumed to go both ways. This will reduce how much data needed for building the track/space information. The setting is only relevant for tracks using grid movement.
+If the property `symmetricConnections` is set to `true`, any connections between spaces are assumed to go both ways. This will reduce how much data needed for building the track/space information. The setting is only relevant for tracks using grid movement. Defaults to `true`.
 
 `myTrack.spaces` contains an array of all spaces on the track.
 
