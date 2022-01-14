@@ -24,21 +24,27 @@ This function sorts an array of objects based on a given sub property. The array
 
 This function randomizes the order of elements in an array. The array is changed in place and the array is also returned.
 
-### pickFromArray()
+### pickFromObjectArray()
 
-`pickFromArray(objectArray, property, value)`
+`pickFromObjectArray(objectArray, property, value, remove = true)`
 
-Example usage: `pickFromArray(gameState.decks.myDeck.discardPile, 'title', 'Library of Leng')`
+Example usage 1: `pickFromObjectArray(gameState.decks.myDeck.discardPile, 'title', 'Library of Leng')`
+Example usage 2: `pickFromObjectArray(gameState.decks.myDeck.discardPile, ['colour', 'value'], ['spades', 1])`
 
-Returns the first object matching property:value in an array of objects, or `false` if no match is found. Note that the array is not modified – the object is _not_ removed.
+Returns the first object matching property:value in an array of objects, or `false` if no match is found. If multiple property:value pairs should be fulfilled, provide them as arrays.
 
-### pickAllFromArray()
+`remove` determines whether the object should be removed from the search array or not. Defaults to `true`.
 
-`pickAllFromArray(objectArray, property, value)`
+### pickAllFromObjectArray()
 
-Example usage: pickAllFromArray(gameState.availableQuests, 'startingPlace', 'Village')
+`pickAllFromObjectArray(objectArray, property, value, remove = true)`
 
-Returns an array of all objects matching property:value in an array of objects, defaulting to an empty array if none are found. Note that the array is not modified – the objects are _not_ removed.
+Example usage 1: pickAllFromObjectArray(gameState.availableQuests, 'startingPlace', 'Village')
+Example usage 1: pickAllFromObjectArray(gameState.theStore, ['type', 'cost'], ['potion', 2], false)
+
+Returns an array of all objects matching property:value in an array of objects, defaulting to an empty array if none are found. If multiple property:value pairs should be fulfilled, provide them as arrays.
+
+`remove` determines whether the objects should be removed from the search array or not. Defaults to `true`.
 
 ### getFrequency()
 
