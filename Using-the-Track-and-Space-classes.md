@@ -10,14 +10,14 @@ Tracks and spaces are normally created in the module's `buildInitialData` functi
 
     {
       track: trackData,
-      spaces: spaceData,
+      spaces: spaceDataArray,
     }
 
 The track data is often so small that it can be built by hand in the code, while the spaces data usually is built from data in the spreadsheet. This is particularly the case if the track is a game board with many spaces. See example below.
 
 ![Screen shot with data in a spreadsheet describing spaces.](https://user-images.githubusercontent.com/262940/149407875-18fa1343-9683-4d26-9387-44066c2ccc7d.png)
 
-    let spaceData = buildObjectArrayFromRows('mySheet', 'L2:O63');
+    let spaceDataArray = buildObjectArrayFromRows('mySheet', 'L2:O63');
     let trackData = {
       id: 'board',
       gridMovement: true
@@ -27,7 +27,7 @@ The track data is often so small that it can be built by hand in the code, while
     gameStateSeed.tracks = [];
     gameStateSeed.tracks.push({
       track: trackData,
-      spaces: spaceData,
+      spaces: spaceDataArray,
     });
 
 Data stored in `gameStateSeed.tracks` will automatically be used to create Track and Space objects before each game iteration. The tracks will be stored under `gameState.tracks[trackId]`. Spaces are stored as an array at `gameState.tracks[trackId].spaces`.
