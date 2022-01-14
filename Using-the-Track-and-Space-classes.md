@@ -44,6 +44,8 @@ Tracks must have the property `id` set. If the id matches the id of an agent, th
 
 If the property `assumePresent` is set to `true`, pawns will be assumed to start on the first space (with index 0). If not, pawns will have to be added using one of the functions for placing pawns on spaces. Defaults to `true`.
 
+The property `startSpaceId` can be set to tell the track where pawns should start. If not set, the starting space is assumed to be the first space (with index 0).
+
 If the property `loop` is set to `true`, pawns will loop from the last space to the first (and vice versa) when moving past the track edges. (If not, the pawn will stop at the last/first space.) This is only relevant for movement on tracks without grid movement. Defaults to `false`.
 
 If the property `gridMovement` is set to `true`, the track will not be treated as a one-dimensional track. Instead information on the spaces will be used to determine how pawns may move between spaces. Defaults to `false`.
@@ -70,4 +72,112 @@ The property `resolver` can be set to any name of a function stored at `modules[
 
 ## Functions available for tracks and spaces
 
-...
+### myTrack.constructSpace()
+
+`myTrack.constructSpace(spaceData)`
+
+This function creates a new space on the track and returns the result.
+
+### myTrack.getPawnIndex()
+
+`myTrack.getPawnIndex(pawnId)`
+
+This function returns the index for the space where the named pawn currently is. If the pawn is not on the track, it is placed on the starting space if `myTrack.assumePresent == true`. Otherwise -1 is returned.
+
+### myTrack.getPawnSpace()
+
+`myTrack.getPawnSpace(pawnId)``
+
+Returns the space object for the given pawn. If the pawn is not on a space, and should not be automatically placed on the start space, `false` is returned and an error message is logged.
+
+### myTrack.setPawnSpace()
+
+`myTrack.setPawnSpace(pawnId, spaceId)`
+
+Places a the given pawn on the given space and returns the space. The pawn is added to the track if it was not already present.
+
+### myTrack.movePawnToStart()
+
+`myTrack.movePawnToStart(pawnId)`
+
+Places the given pawn on the start space, defaulting to the first space added to the track.
+
+### myTrack.movePawnToEnd()
+
+`myTrack.movePawnToEnd(pawnId)`
+
+Places the given pawn on the last space for the track.
+
+### myTrack.movePawn()
+
+`movePawn(pawnId, steps = 1)`
+
+Moves the pawn a number of steps on the track and returns the resulting space. If there are more steps than spaces left, the pawn stops on the last space. Defaults to one step.
+
+**For non-grid movements** steps can be both positive and negative. `myTrack.loop == true` causes the pawn to move from last to first space (and vice versa if moving backwards).
+
+**For grid movement** only positive steps can be used. The pawn will follow the latest created path.
+
+### myTrack.isAtStart()
+
+`isAtStart(pawnId)`
+
+Returns `true` if the given pawn is on the start space (defaulting to the first added space), otherwise `false`.
+
+### myTrack.isAtEnd()
+
+`isAtEnd(pawnId)`
+
+Returns `true` if the given pawn is on the last space of the track, otherwise `false`.
+
+### myTrack.getSpace()
+
+`myTrack.getSpace(property, value)`
+
+Returns the first space matching the given property:value, or `false` if none is found. Multiple property:value pairs can be required by providing arrays with values.
+
+### myTrack.getSpaceIndex()
+
+`myTrack.getSpaceIndex(property, value)`
+
+Returns the track index for the first space matching the given property:value, or `false` if none is found. (Multiple property:value pairs are not supported.)
+
+### myTrack.getPawnsAtIndex()
+
+`myTrack.getPawnsAtIndex(index)`
+
+Returns an array of all pawn IDs at a given track index.
+
+### myTrack.moveToSpace()
+
+`myTrack.moveToSpace(pawnId, property, value)`
+
+Moves a pawn to the first space matching property:value. Adds the pawn to the track if not already present. (Multiple property:value pairs are not supported.)
+
+### myTrack.moveTowards()
+
+`myTrack.moveTowards(pawnId, goalSpaceId, steps = 1)`
+
+**Only used in grid movement.** Moves the pawn a number of steps towards the given space. The closest path is created and stored at `myTrack.pawnPaths[pawnId]`, if not already present. Returns the new space for the pawn.
+
+### myTrack.buildPath()
+
+`myTrack.buildPath(pawnId, goalSpaceId)`
+
+**Only used in grid movement.** Builds the shortest path from the pawn to the given space and stores it at `myTrack.pawnPaths[pawnId]`. Returns `true` if the path could be built, otherwise `false`. The path path is only updated if the path could be built – otherwise it is left untouched.
+
+### myTrack.buildGraph()
+
+**Only used in grid movement.** This function builds `myTrack.graph` and `myTrack.heuristic`, used for finding paths between spaces on a track using grid movement. It is called automatically when the track is created (if is uses grid movement) and should be used only if connections between spaces are changed.
+
+### myTrack.resolve()
+
+`myTrack.resolve(pawnId, ...arguments)`
+
+Calls any resolver set for the pawn's space. Any arguments after the pawn ID will be sent to the resolver. The space needs to have a the property `resolver` set and a corresponding method must be placed in `modules[module].resolvers.spaces`. Note that resolver also can be called from `mySpace.resolve()`.
+
+### mySpace.resolve()
+
+`mySpace.resolve(...arguments)`
+
+Calls any resolver set for the space. Any arguments will be sent to the resolver. The space needs to have a the property `resolver` set and a corresponding method must be placed in `modules[module].resolvers.spaces`.
