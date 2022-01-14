@@ -56,9 +56,9 @@ Returns an array of all straights in the dice results, optionally only counting 
 
 Returns the longest straight in the dice results, optionally only counting results between `lowest` and `highest`. Picks the highest if more than one straight is longest.
 
-### myRoll.countEquals()
+### myRoll.getHighestFrequency()
 
-`myRoll.countEquals(threshold)`
+`myRoll.getHighestFrequency(threshold)`
 
 Returns the highest number of equal dice with value above `threshold`. If no threshold is set, all results (also non-numeric) are counted.
 
