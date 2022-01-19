@@ -1,3 +1,5 @@
+> The documentation is being moved from the wiki to version controlled files, to allow different documentation for different versions of the Bot Playtesting Toolkit. The documentation in this wiki corresponds to version 1.0.
+
 Welcome to the Bot Playtesting Toolkit wiki!
 
 This wiki documents how to use the toolkit. The documentation is under construction.
